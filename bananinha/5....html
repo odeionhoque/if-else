@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Análise de Resultado de Avaliação</title>
+</head>
+<body>
+    <h2>Análise de Resultado de Avaliação Formativa</h2>
+
+    <label for="nota">Digite a nota do aluno:</label>
+    <input type="number" id="nota" step="0.1" min="0" max="10">
+    <button onclick="verificarNota()">Verificar</button>
+
+    <p id="resultado"></p>
+
+    <script>
+        function verificarNota() {
+            const notaMinima = 7.0;
+            let nota = parseFloat(document.getElementById("nota").value);
+            let resultado = document.getElementById("resultado");
+
+            if (isNaN(nota) || nota < 0 || nota > 10) {
+                resultado.textContent = "Por favor, digite uma nota válida (0 a 10).";
+                return;
+            }
+
+            if (nota >= notaMinima) {
+                resultado.textContent = "✅ Aprovado! Bom trabalho.";
+            } else {
+                resultado.textContent = "❌ Reprovado. Continue estudando para melhorar.";
+            }
+        }
+    </script>
+</body>
+</html>

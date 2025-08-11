@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=<!DOCTYPE html>
+    <html lang="pt-BR">
+    <head>
+        <meta charset="UTF-8">
+        <title>Controle de Acesso ao Laboratório</title>
+    </head>
+    <body>
+        <h2>Controle de Acesso - Laboratório de Mecânica e Automação</h2>
+    
+        <label for="financeiro">Obrigações financeiras em dia?</label>
+        <select id="financeiro">
+            <option value="sim">Sim</option>
+            <option value="nao">Não</option>
+        </select>
+        <button onclick="verificarAcesso()">Verificar</button>
+    
+        <p id="resultado"></p>
+    
+        <script>
+            function verificarAcesso() {
+                let financeiro = document.getElementById("financeiro").value;
+                let resultado = document.getElementById("resultado");
+    
+                if (financeiro === "sim") {
+                    resultado.textContent = "✅ Acesso permitido ao laboratório.";
+                } else {
+                    resultado.textContent = "❌ Acesso negado. Regularize suas pendências.";
+                }
+            }
+        </script>
+    </body>
+    </html>
+
+    
+</body>
+</html>

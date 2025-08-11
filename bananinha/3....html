@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Identificação Automática do Turno</title>
+</head>
+<body>
+    <h2>Identificação do Turno do Aluno</h2>
+
+    <button onclick="identificarTurno()">Verificar Turno Agora</button>
+    <p id="resultado"></p>
+
+    <script>
+        function identificarTurno() {
+            let agora = new Date();
+            let hora = agora.getHours();
+            let resultado = document.getElementById("resultado");
+
+            if (hora >= 6 && hora < 12) {
+                resultado.textContent = "⛅ Turno da Manhã";
+            } else if (hora >= 12 && hora < 18) {
+                resultado.textContent = "🌞 Turno da Tarde";
+            } else if (hora >= 18 && hora <= 23) {
+                resultado.textContent = "🌙 Turno da Noite";
+            } else {
+                resultado.textContent = "🌌 Madrugada";
+            }
+        }
+    </script>
+</body>
+</html>

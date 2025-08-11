@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Verificação de Equipamento</title>
+</head>
+<body>
+    <h2>Verificação Antes do Uso - Furadeira de Bancada</h2>
+
+    <label for="seguranca">Checagem de segurança concluída?</label>
+    <select id="seguranca">
+        <option value="sim">Sim</option>
+        <option value="nao">Não</option>
+    </select>
+    <br><br>
+
+    <label for="limpeza">Checagem de limpeza concluída?</label>
+    <select id="limpeza">
+        <option value="sim">Sim</option>
+        <option value="nao">Não</option>
+    </select>
+    <br><br>
+
+    <button onclick="verificarEquipamento()">Verificar</button>
+    <p id="resultado"></p>
+
+    <script>
+        function verificarEquipamento() {
+            let seguranca = document.getElementById("seguranca").value;
+            let limpeza = document.getElementById("limpeza").value;
+            let resultado = document.getElementById("resultado");
+
+            if (seguranca === "sim" && limpeza === "sim") {
+                resultado.textContent = "✅ Equipamento liberado para uso.";
+            } else {
+                resultado.textContent = "❌ Uso negado. Realize todas as checagens antes de operar.";
+            }
+        }
+    </script>
+</body>
+</html>

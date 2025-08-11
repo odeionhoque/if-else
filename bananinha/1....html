@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>bananinha</title>
+
+</head>
+<body>
+    <!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Validação de Idade - Curso Técnico</title>
+</head>
+<body>
+    <h2>Validação de Idade para Curso Técnico de Eletrotécnica</h2>
+    
+    <label for="idade">Digite sua idade:</label>
+    <input type="number" id="idade" min="0">
+    <button onclick="validarIdade()">Verificar</button>
+    
+    <p id="resultado"></p>
+
+    <script>
+        function validarIdade() {
+            const idadeMinima = 16;
+            let idade = parseInt(document.getElementById("idade").value);
+            let resultado = document.getElementById("resultado");
+
+            if (isNaN(idade)) {
+                resultado.textContent = "Por favor, digite uma idade válida.";
+                return;
+            }
+
+            if (idade >= idadeMinima) {
+                resultado.textContent = "✅ Você atende à idade mínima. Pode se inscrever!";
+            } else {
+                resultado.textContent = "❌ Você não atende à idade mínima de " + idadeMinima + " anos.";
+            }
+        }
+    </script>
+</body>
+</html>
+
+</body>
+</html>

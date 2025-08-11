@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Acesso ao AVA</title>
+</head>
+<body>
+    <h2>Acesso ao Ambiente Virtual de Aprendizagem (AVA)</h2>
+
+    <label for="senha">Digite sua senha:</label>
+    <input type="password" id="senha">
+    <button onclick="verificarSenha()">Entrar</button>
+
+    <p id="resultado"></p>
+
+    <script>
+        function verificarSenha() {
+            const senhaCorreta = "SENAI123"; 
+            let senhaDigitada = document.getElementById("senha").value;
+            let resultado = document.getElementById("resultado");
+
+            if (senhaDigitada === senhaCorreta) {
+                resultado.textContent = "✅ Acesso permitido ao AVA.";
+            } else {
+                resultado.textContent = "❌ Senha incorreta. Tente novamente.";
+            }
+        }
+    </script>
+</body>
+</html>
